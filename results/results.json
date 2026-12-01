@@ -1,0 +1,413 @@
+{
+  "seed": 0,
+  "c_main": 5.0,
+  "splits": {
+    "train": {
+      "rows": 147952,
+      "fraud": 276,
+      "t_start": 0.0,
+      "t_end": 89999.0
+    },
+    "calib": {
+      "rows": 8947,
+      "fraud": 58,
+      "t_start": 90001.0,
+      "t_end": 109997.0
+    },
+    "thresh": {
+      "rows": 35518,
+      "fraud": 29,
+      "t_start": 110007.0,
+      "t_end": 129999.0
+    },
+    "test": {
+      "rows": 91309,
+      "fraud": 110,
+      "t_start": 130000.0,
+      "t_end": 172792.0
+    }
+  },
+  "imbalance_ablation_pr_auc_thresh_window": {
+    "none": 0.6655973730955175,
+    "sqrt": 0.6864322204939072,
+    "balanced": 0.6767498669235319
+  },
+  "chosen_weight_scheme": "sqrt",
+  "test_discrimination": {
+    "LogReg": {
+      "pr_auc": 0.6703597933188167,
+      "pr_auc_ci95": [
+        0.575531954447388,
+        0.7557706857956438
+      ],
+      "brier": 0.0005586158896759688,
+      "brier_skill_vs_train_base_rate": 0.5359122178395167
+    },
+    "GradBoost": {
+      "pr_auc": 0.7889119068491943,
+      "pr_auc_ci95": [
+        0.7111296920390582,
+        0.8595385670368875
+      ],
+      "brier": 0.00038139544687408757,
+      "brier_skill_vs_train_base_rate": 0.6831436943754445
+    }
+  },
+  "test_base_rate": 0.001204700522401954,
+  "reliability_test": {
+    "LogReg": [
+      {
+        "bin": "[0,0.0001)",
+        "n": 15552,
+        "mean_pred": 5.031175204904415e-05,
+        "obs_rate": 0.0,
+        "frauds": 0
+      },
+      {
+        "bin": "[0.0001,0.001)",
+        "n": 65222,
+        "mean_pred": 0.0003304523936068876,
+        "obs_rate": 0.00015332249854343628,
+        "frauds": 10
+      },
+      {
+        "bin": "[0.001,0.01)",
+        "n": 10119,
+        "mean_pred": 0.0021020605709081877,
+        "obs_rate": 0.0007905919557268505,
+        "frauds": 8
+      },
+      {
+        "bin": "[0.01,0.1)",
+        "n": 269,
+        "mean_pred": 0.024789106160280218,
+        "obs_rate": 0.026022304832713755,
+        "frauds": 7
+      },
+      {
+        "bin": "[0.1,0.5)",
+        "n": 44,
+        "mean_pred": 0.3324554366030077,
+        "obs_rate": 0.22727272727272727,
+        "frauds": 10
+      },
+      {
+        "bin": "[0.5,0.9)",
+        "n": 103,
+        "mean_pred": 0.8048407395394399,
+        "obs_rate": 0.7281553398058253,
+        "frauds": 75
+      }
+    ],
+    "GradBoost": [
+      {
+        "bin": "[0,0.0001)",
+        "n": 8723,
+        "mean_pred": 7.765415126320931e-05,
+        "obs_rate": 0.0,
+        "frauds": 0
+      },
+      {
+        "bin": "[0.0001,0.001)",
+        "n": 66945,
+        "mean_pred": 0.0003453355525037793,
+        "obs_rate": 0.00010456344760624393,
+        "frauds": 7
+      },
+      {
+        "bin": "[0.001,0.01)",
+        "n": 14754,
+        "mean_pred": 0.002556200951446572,
+        "obs_rate": 0.0006100040666937779,
+        "frauds": 9
+      },
+      {
+        "bin": "[0.01,0.1)",
+        "n": 769,
+        "mean_pred": 0.020439882992681072,
+        "obs_rate": 0.013003901170351105,
+        "frauds": 10
+      },
+      {
+        "bin": "[0.1,0.5)",
+        "n": 33,
+        "mean_pred": 0.19182937908502085,
+        "obs_rate": 0.15151515151515152,
+        "frauds": 5
+      },
+      {
+        "bin": "[0.5,0.9)",
+        "n": 24,
+        "mean_pred": 0.801641916886354,
+        "obs_rate": 0.75,
+        "frauds": 18
+      },
+      {
+        "bin": "[0.9,1)",
+        "n": 61,
+        "mean_pred": 0.9543563299805593,
+        "obs_rate": 1.0,
+        "frauds": 61
+      }
+    ]
+  },
+  "cost_by_review_cost": {
+    "1.0": {
+      "No flags": {
+        "cost_per_10k_txn": 1727.0937147488196,
+        "flag_rate": 0.0,
+        "frauds_caught": 0,
+        "frauds_total": 110
+      },
+      "Single-feature rule": {
+        "cost_per_10k_txn": 483.4747943795245,
+        "flag_rate": 0.00668061198786538,
+        "frauds_caught": 71,
+        "frauds_total": 110
+      },
+      "LogReg": {
+        "cost_per_10k_txn": 288.0384189948417,
+        "flag_rate": 0.007666276051648797,
+        "frauds_caught": 50,
+        "frauds_total": 110
+      },
+      "GradBoost": {
+        "cost_per_10k_txn": 387.7558619632238,
+        "flag_rate": 0.017807664085687062,
+        "frauds_caught": 53,
+        "frauds_total": 110
+      },
+      "rule_minus_gb_per_10k_ci95": [
+        -106.5878500476404,
+        360.9452792167257
+      ],
+      "rule": {
+        "feature": "V17",
+        "direction": -1,
+        "threshold": -1.4465014514438794
+      }
+    },
+    "5.0": {
+      "No flags": {
+        "cost_per_10k_txn": 1727.0937147488196,
+        "flag_rate": 0.0,
+        "frauds_caught": 0,
+        "frauds_total": 110
+      },
+      "Single-feature rule": {
+        "cost_per_10k_txn": 750.6992738941397,
+        "flag_rate": 0.00668061198786538,
+        "frauds_caught": 71,
+        "frauds_total": 110
+      },
+      "LogReg": {
+        "cost_per_10k_txn": 471.98085621351674,
+        "flag_rate": 0.0021903645861853704,
+        "frauds_caught": 42,
+        "frauds_total": 110
+      },
+      "GradBoost": {
+        "cost_per_10k_txn": 424.1443888335213,
+        "flag_rate": 0.003154125004106934,
+        "frauds_caught": 43,
+        "frauds_total": 110
+      },
+      "rule_minus_gb_per_10k_ci95": [
+        163.39950059687436,
+        554.5910863113165
+      ],
+      "rule": {
+        "feature": "V17",
+        "direction": -1,
+        "threshold": -1.4465014514438794
+      }
+    },
+    "25.0": {
+      "No flags": {
+        "cost_per_10k_txn": 1727.0937147488196,
+        "flag_rate": 0.0,
+        "frauds_caught": 0,
+        "frauds_total": 110
+      },
+      "Single-feature rule": {
+        "cost_per_10k_txn": 1739.7923534372294,
+        "flag_rate": 5.4759114654634266e-05,
+        "frauds_caught": 4,
+        "frauds_total": 110
+      },
+      "LogReg": {
+        "cost_per_10k_txn": 680.0162086979378,
+        "flag_rate": 0.0010075677096452705,
+        "frauds_caught": 34,
+        "frauds_total": 110
+      },
+      "GradBoost": {
+        "cost_per_10k_txn": 624.4072325838637,
+        "flag_rate": 0.0006790130217174649,
+        "frauds_caught": 33,
+        "frauds_total": 110
+      },
+      "rule_minus_gb_per_10k_ci95": [
+        554.4467686646442,
+        1789.2495263336582
+      ],
+      "rule": {
+        "feature": "V11",
+        "direction": 1,
+        "threshold": 4.8366487945760355
+      }
+    }
+  },
+  "simulated_ab": {
+    "incumbent_rule": {
+      "control": "Single-feature rule",
+      "true_effect_cost_per_txn": 0.032655488506061835,
+      "variance_reduction_cuped": 3.447163418102139e-05,
+      "required_n_per_arm_raw": 336538.91788697656,
+      "required_n_per_arm_cuped": 336527.31684051146,
+      "pool_size": 91309,
+      "power_curve": [
+        {
+          "n_per_arm": 10000,
+          "power_raw": 0.23666666666666666,
+          "power_cuped": 0.24333333333333335,
+          "mean_diff_raw": 0.03287454,
+          "mean_diff_cuped": 0.0328242580643142,
+          "sd_diff_raw": 0.06760560700120763,
+          "sd_diff_cuped": 0.06754998724545029
+        },
+        {
+          "n_per_arm": 25000,
+          "power_raw": 0.23,
+          "power_cuped": 0.22666666666666666,
+          "mean_diff_raw": 0.03773650133333334,
+          "mean_diff_cuped": 0.03770237610934639,
+          "sd_diff_raw": 0.04117024310395553,
+          "sd_diff_cuped": 0.04124635694696329
+        },
+        {
+          "n_per_arm": 50000,
+          "power_raw": 0.25666666666666665,
+          "power_cuped": 0.25333333333333335,
+          "mean_diff_raw": 0.03329768333333334,
+          "mean_diff_cuped": 0.03329507597540213,
+          "sd_diff_raw": 0.029199843889484333,
+          "sd_diff_cuped": 0.029203710942735033
+        },
+        {
+          "n_per_arm": 100000,
+          "power_raw": 0.38333333333333336,
+          "power_cuped": 0.38,
+          "mean_diff_raw": 0.032073643,
+          "mean_diff_cuped": 0.03204596397895563,
+          "sd_diff_raw": 0.021759241868563598,
+          "sd_diff_cuped": 0.021741563845077617
+        },
+        {
+          "n_per_arm": 200000,
+          "power_raw": 0.59,
+          "power_cuped": 0.59,
+          "mean_diff_raw": 0.0323189645,
+          "mean_diff_cuped": 0.032325130651941925,
+          "sd_diff_raw": 0.014850211776627903,
+          "sd_diff_cuped": 0.014846472159324156
+        }
+      ],
+      "aa_check": [
+        {
+          "n_per_arm": 25000,
+          "power_raw": 0.016666666666666666,
+          "power_cuped": 0.016666666666666666,
+          "mean_diff_raw": 0.0017604226666666672,
+          "mean_diff_cuped": 0.0017982342014402609,
+          "sd_diff_raw": 0.04944369508543382,
+          "sd_diff_cuped": 0.04946822474359981
+        },
+        {
+          "n_per_arm": 100000,
+          "power_raw": 0.043333333333333335,
+          "power_cuped": 0.04,
+          "mean_diff_raw": 0.0006567873333333336,
+          "mean_diff_cuped": 0.0006480374367582751,
+          "sd_diff_raw": 0.023388525961486037,
+          "sd_diff_cuped": 0.02339737695812519
+        }
+      ]
+    },
+    "incumbent_logreg": {
+      "control": "LogReg",
+      "true_effect_cost_per_txn": 0.004783646737999539,
+      "variance_reduction_cuped": 3.72987069795494e-05,
+      "required_n_per_arm_raw": 14769897.73927795,
+      "required_n_per_arm_cuped": 14769346.841190055,
+      "pool_size": 91309,
+      "power_curve": [
+        {
+          "n_per_arm": 10000,
+          "power_raw": 0.03666666666666667,
+          "power_cuped": 0.04,
+          "mean_diff_raw": -0.0019779866666666673,
+          "mean_diff_cuped": -0.0017840223109199674,
+          "sd_diff_raw": 0.06574929950131146,
+          "sd_diff_cuped": 0.06569378567995461
+        },
+        {
+          "n_per_arm": 25000,
+          "power_raw": 0.03666666666666667,
+          "power_cuped": 0.04,
+          "mean_diff_raw": 0.002253724,
+          "mean_diff_cuped": 0.0021585081439528145,
+          "sd_diff_raw": 0.0368697741408735,
+          "sd_diff_cuped": 0.03691666665638722
+        },
+        {
+          "n_per_arm": 50000,
+          "power_raw": 0.04,
+          "power_cuped": 0.04,
+          "mean_diff_raw": 0.003692075999999999,
+          "mean_diff_cuped": 0.0036711571244099415,
+          "sd_diff_raw": 0.027866948496039008,
+          "sd_diff_cuped": 0.027850695780794132
+        },
+        {
+          "n_per_arm": 100000,
+          "power_raw": 0.04666666666666667,
+          "power_cuped": 0.04666666666666667,
+          "mean_diff_raw": 0.003789361666666667,
+          "mean_diff_cuped": 0.003790834475416087,
+          "sd_diff_raw": 0.020468371263345893,
+          "sd_diff_cuped": 0.0204632274610882
+        },
+        {
+          "n_per_arm": 200000,
+          "power_raw": 0.06333333333333334,
+          "power_cuped": 0.06333333333333334,
+          "mean_diff_raw": 0.004142931833333334,
+          "mean_diff_cuped": 0.004148514789872785,
+          "sd_diff_raw": 0.015343155922571633,
+          "sd_diff_cuped": 0.015344308342301556
+        }
+      ],
+      "aa_check": [
+        {
+          "n_per_arm": 25000,
+          "power_raw": 0.02,
+          "power_cuped": 0.02,
+          "mean_diff_raw": -0.0008085373333333331,
+          "mean_diff_cuped": -0.0008390589064427741,
+          "sd_diff_raw": 0.04734748681733459,
+          "sd_diff_cuped": 0.047334452426321144
+        },
+        {
+          "n_per_arm": 100000,
+          "power_raw": 0.043333333333333335,
+          "power_cuped": 0.043333333333333335,
+          "mean_diff_raw": -0.0017156896666666677,
+          "mean_diff_cuped": -0.0017195255003688318,
+          "sd_diff_raw": 0.022185257288435036,
+          "sd_diff_cuped": 0.022181215570370325
+        }
+      ]
+    }
+  }
+}
