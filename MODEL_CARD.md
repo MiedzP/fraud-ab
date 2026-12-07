@@ -26,7 +26,7 @@ Version: this repository's `main` branch. Fixed hyperparameters, one seed, no tu
 
 ## Metrics (test window, 0.12% base rate)
 
-| | PR-AUC (95% bootstrap CI) | Brier skill vs base rate |
+| | PR-AUC (95% bootstrap CI) | Brier skill vs training base rate |
 |---|---|---|
 | Logistic regression | 0.670 (0.576-0.756) | 0.54 |
 | Gradient boosting | 0.789 (0.711-0.860) | 0.68 |
